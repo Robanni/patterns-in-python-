@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from app.api.fm_routes import router as fm_router
 from app.api.af_routes import router as af_router
+from app.api.builder_routes import router as builder_router
 from app.ui.frontend import setup_ui
 
 app = FastAPI(title="Coffee Shop Simulator")
@@ -8,6 +9,7 @@ app = FastAPI(title="Coffee Shop Simulator")
 # Подключаем API
 app.include_router(fm_router)
 app.include_router(af_router)
+app.include_router(builder_router)
 
 
 setup_ui(app)
